@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juicelings: a friend challenges you!</title><link rel="icon" href="img/icon.png">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Juicelings: can you beat my time?"><meta property="og:description" content="Same board, one try. The faster one wins!">
+<meta property="og:image" content="https://juicelingssupport-arch.github.io/img/icon.png"><style>
+@font-face{font-family:Fredoka;src:url(fonts/Fredoka-SemiBold.ttf)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#4a1630;background:linear-gradient(160deg,#ff7aa5,#d6226a)}
+main{width:100%;max-width:420px;background:#fff7ec;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 10px 30px #0004}
+img{width:104px;height:104px;border-radius:24px}h1{font-family:Fredoka,system-ui,sans-serif;font-size:1.7em;line-height:1.2;margin:.5em 0 .2em}
+.code{font-family:Fredoka,system-ui,sans-serif;font-size:2em;letter-spacing:.12em;background:#f6e3cf;border-radius:14px;padding:8px 14px;margin:14px 0;user-select:all}
+a.button{display:block;font-family:Fredoka,system-ui,sans-serif;font-size:1.25em;border-radius:999px;padding:14px;margin-top:12px;text-decoration:none}
+.play{background:#e23a72;color:#fff}.get{background:#fff;color:#7a1540;border:3px solid #7a1540}p{margin:.4em 0;text-wrap:balance}small{color:#7a4a60}
+</style></head><body><main><img src="img/icon.png" alt="Juicelings"><h1 id="title"></h1><p id="text"></p><div class="code" id="code" hidden></div>
+<a class="button play" id="open" hidden></a><a class="button get" id="get"></a><p><small id="note"></small></p></main>
+<script>
+// The code stays in this page: nothing is sent or stored.
+var words={
+en:["Can you beat it?","The same board, one try. The faster one wins!","Play the duel","Get it on Google Play","After installing, open this link again or type the code: Game modes, Friend duel."],
+hu:["Neked menni fog?","Ugyanaz a tábla, egy próbálkozás. A gyorsabb nyer!","Játszom","Letöltés a Google Playről","Telepítés után nyisd meg újra ezt a linket, vagy írd be a kódot: Játékmódok, Barátpárbaj."],
+pt:["Será que você vence?","O mesmo tabuleiro, uma tentativa. O mais rápido vence!","Jogar o duelo","Baixar no Google Play","Depois de instalar, abra este link de novo ou digite o código no jogo."],
+hi:["क्या आप हरा सकते हैं?","वही बोर्ड, एक मौका। जो तेज़, वही जीता!","खेलें","Google Play से पाएँ","इंस्टॉल करने के बाद यह लिंक फिर खोलें या गेम में कोड लिखें।"],
+ms:["Bolehkah anda menang?","Papan yang sama, satu cubaan. Yang pantas menang!","Main duel","Dapatkan di Google Play","Selepas memasang, buka pautan ini semula atau taip kod dalam permainan."],
+th:["คุณเอาชนะได้ไหม?","กระดานเดียวกัน ลองได้ครั้งเดียว ใครเร็วกว่าชนะ!","เล่น","ดาวน์โหลดจาก Google Play","หลังติดตั้ง ให้เปิดลิงก์นี้อีกครั้ง หรือพิมพ์โค้ดในเกม"],
+ja:["勝てるかな？","同じ盤面、挑戦は1回。速いほうの勝ち！","プレイ","Google Play で入手","インストール後、このリンクをもう一度開くか、ゲームでコードを入力してください。"],
+zh:["你能赢吗？","同一盘面，只有一次机会。更快的人获胜！","开始对决","前往 Google Play","安装后请再次打开此链接，或在游戏中输入对决码。"],
+"zh-Hant":["你能贏嗎？","同一盤面，只有一次機會。更快的人獲勝！","開始對決","前往 Google Play","安裝後請再次開啟此連結，或在遊戲中輸入對決碼。"]};
+var tongue=navigator.language||"en",own=/^zh-(tw|hk|mo|hant)/i.test(tongue)?"zh-Hant":tongue.slice(0,2).toLowerCase(),w=words[own]||words.en;
+document.documentElement.lang=words[own]?own:"en";
+var store="https://play.google.com/store/apps/details?id=com.juicelings.sort";
+var found=/[?&]duel=([A-Za-z0-9]{6})(?:&|$)/.exec(location.search),code=found?found[1].toUpperCase():"";
+function put(id,text){document.getElementById(id).textContent=text}
+put("title",w[0]);put("text",w[1]);put("open",w[2]);put("get",w[3]);put("note",w[4]);document.getElementById("get").href=store;
+if(code){put("code",code);document.getElementById("code").hidden=false;var open=document.getElementById("open");open.hidden=false;
+open.href=/android/i.test(navigator.userAgent)?"intent://duel/"+code+"#Intent;scheme=juicelings;package=com.juicelings.sort;S.browser_fallback_url="+encodeURIComponent(store)+";end":"juicelings://duel/"+code}
+</script></body></html>
